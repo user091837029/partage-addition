@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Partage d'addition et pourboire — Calculatrice gratuite</title>
+  <meta name="description" content="Calculez en quelques secondes la part de chacun, avec pourboire, parts égales ou inégales, et arrondi. Gratuit, sans inscription, à utiliser au restaurant.">
+  <meta name="theme-color" content="#F3EBE1">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Partage d'addition et pourboire — Calculatrice gratuite">
+  <meta property="og:description" content="Calculez en quelques secondes la part de chacun, avec pourboire, parts égales ou inégales, et arrondi. Gratuit, sans inscription.">
+  <meta property="og:site_name" content="Partage d'addition">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Partage d'addition et pourboire — Calculatrice gratuite">
+  <meta name="twitter:description" content="Calculez en quelques secondes la part de chacun, avec pourboire, parts égales ou inégales, et arrondi.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B8472C'/%3E%3Cpath d='M8 10h16M8 15h16M8 20h10' stroke='%23F3EBE1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #F3EBE1;
+      --paper-deep: #E8DCCE;
+      --card: #FFFBF6;
+      --ink: #1F1A16;
+      --muted: #6B5E53;
+      --line: #E2D4C4;
+      --terracotta: #B8472C;
+      --terracotta-dark: #933820;
+      --sage: #2C5B4E;
+      --sage-soft: #E4EFEA;
+      --gold: #C4A574;
+      --danger: #8F2D1F;
+      --shadow: 0 10px 30px rgba(31, 26, 22, 0.08);
+      --radius: 18px;
+      --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      --serif: "Palatino Linotype", Palatino, "Iowan Old Style", "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 50% -10%, #fff8f0 0%, transparent 60%),
+        var(--paper);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(32px, env(safe-area-inset-bottom));
+    }
+
+    .wrap { width: min(430px, 100%); margin: 0 auto; }
+
+    header { text-align: center; margin: 8px 0 22px; }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--terracotta);
+      color: #fff;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 16px rgba(184, 71, 44, 0.28);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.85rem;
+      letter-spacing: -0.03em;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(226, 212, 196, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .amount-row { position: relative; }
+
+    .amount-row input {
+      width: 100%;
+      font-size: 1.7rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      padding: 14px 48px 14px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .amount-row .suffix {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 650;
+      pointer-events: none;
+    }
+
+    input:focus, select:focus, button:focus-visible {
+      outline: 3px solid rgba(44, 91, 78, 0.35);
+      outline-offset: 1px;
+    }
+
+    .hint { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip, .seg button, .stepper button, .icon-btn, .add-btn, .actions button, .donate {
+      font-family: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 44px;
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .custom-tip { margin-top: 10px; display: none; }
+    .custom-tip.visible { display: block; }
+
+    .custom-tip input,
+    .person input,
+    select {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--paper-deep);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 0.92rem;
+      min-height: 42px;
+      border-radius: 10px;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(31, 26, 22, 0.08);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .stepper button {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .stepper .count {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      min-width: 2.2ch;
+      text-align: center;
+    }
+
+    .people { display: none; }
+    .people.visible { display: block; }
+
+    .person {
+      display: grid;
+      grid-template-columns: 1fr 7.2rem 40px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.25rem;
+      border-radius: 10px;
+    }
+
+    .icon-btn:hover, .stepper button:hover { background: var(--paper-deep); }
+
+    .add-btn {
+      width: 100%;
+      margin-top: 6px;
+      border: 1.5px dashed var(--gold);
+      background: transparent;
+      color: var(--sage);
+      font-weight: 650;
+      border-radius: 12px;
+      min-height: 44px;
+      font-size: 0.95rem;
+    }
+
+    .warn {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      background: #F8E8E4;
+      color: var(--danger);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .warn.visible { display: block; }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    select { min-height: 48px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B5E53' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+
+    .receipt {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 8px 0 6px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .receipt::before,
+    .receipt::after {
+      content: "";
+      display: block;
+      height: 12px;
+      background:
+        radial-gradient(circle at 8px 0, transparent 8px, #fff 8.5px);
+      background-size: 16px 12px;
+      background-repeat: repeat-x;
+    }
+
+    .receipt::before { transform: rotate(180deg); margin-top: -8px; }
+    .receipt::after { margin-bottom: -6px; }
+
+    .receipt-inner { padding: 6px 20px 10px; }
+
+    .receipt h2 {
+      font-family: var(--serif);
+      text-align: center;
+      margin: 4px 0 2px;
+      font-size: 1.35rem;
+    }
+
+    .dash {
+      border: 0;
+      border-top: 1.5px dashed var(--line);
+      margin: 12px 0;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.98rem;
+      margin: 6px 0;
+    }
+
+    .row span:last-child { font-variant-numeric: tabular-nums; }
+
+    .row.total {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .person-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 1.05rem;
+    }
+
+    .person-line:last-child { border-bottom: 0; }
+
+    .person-line strong {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.12rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .actions button {
+      min-height: 48px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1.5px solid var(--ink);
+    }
+
+    .actions .share {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .actions .copy {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .toast {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--sage);
+      min-height: 1.2em;
+      margin: -8px 0 16px;
+      font-weight: 600;
+    }
+
+    .support {
+      text-align: center;
+      padding: 8px 8px 4px;
+      margin-bottom: 18px;
+    }
+
+    .support p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .donate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFD140;
+      color: #003087;
+      text-decoration: none;
+      font-weight: 750;
+      border-radius: 999px;
+      padding: 12px 20px;
+      min-height: 48px;
+      box-shadow: 0 4px 12px rgba(0, 48, 135, 0.12);
+    }
+
+    .donate:hover { filter: brightness(0.98); }
+
+    footer {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      padding: 8px 4px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    footer h2 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 14px 0 6px;
+    }
+
+    footer p { margin: 0 0 8px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 4v16M7 8h6a4 4 0 0 0 0-8H7"></path>
+          <path d="M17 12c-2 0-3 1.5-3 3s1 3 3 3 3-1.2 3-3c0-4-3-4-3-8 0-1.5 1-3 3-3"></path>
+        </svg>
+      </div>
+      <h1>Partage d'addition</h1>
+      <p class="lede">Le total, le pourboire, la part de chacun.</p>
+    </header>
+
+    <section class="card">
+      <label class="label" for="total">Montant de l'addition</label>
+      <div class="amount-row">
+        <input id="total" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="60" aria-describedby="total-hint">
+        <span class="suffix">€</span>
+      </div>
+      <p class="hint" id="total-hint">Avant pourboire, virgule ou point acceptés.</p>
+    </section>
+
+    <section class="card">
+      <p class="label" id="tip-label">Pourboire</p>
+      <div class="chips" role="group" aria-labelledby="tip-label">
+        <button type="button" class="chip" data-tip="0" aria-pressed="false">0 %</button>
+        <button type="button" class="chip" data-tip="5" aria-pressed="false">5 %</button>
+        <button type="button" class="chip" data-tip="10" aria-pressed="true">10 %</button>
+        <button type="button" class="chip" data-tip="15" aria-pressed="false">15 %</button>
+        <button type="button" class="chip" data-tip="custom" aria-pressed="false">Autre</button>
+      </div>
+      <div class="custom-tip" id="custom-tip-wrap">
+        <label class="label" for="tip-custom">Pourcentage personnalisé</label>
+        <input id="tip-custom" type="text" inputmode="decimal" autocomplete="off" placeholder="12" value="12">
+      </div>
+      <p class="hint" id="tip-hint"></p>
+    </section>
+
+    <section class="card">
+      <p class="label" id="split-label">Répartition</p>
+      <div class="seg" role="group" aria-labelledby="split-label">
+        <button type="button" id="mode-even" aria-pressed="true">Parts égales</button>
+        <button type="button" id="mode-uneven" aria-pressed="false">Parts inégales</button>
+      </div>
+
+      <div id="even-wrap">
+        <p class="label" id="people-label">Nombre de personnes</p>
+        <div class="stepper">
+          <button type="button" id="people-minus" aria-label="Retirer une personne">−</button>
+          <div class="count" id="people-count" aria-labelledby="people-label">2</div>
+          <button type="button" id="people-plus" aria-label="Ajouter une personne">+</button>
+        </div>
+      </div>
+
+      <div class="people" id="uneven-wrap">
+        <div id="people-list"></div>
+        <button type="button" class="add-btn" id="add-person">+ Ajouter une personne</button>
+        <p class="warn" id="share-warn" role="status"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="label" for="rounding">Arrondi</label>
+      <select id="rounding">
+        <option value="cents" selected>Centimes exacts</option>
+        <option value="euro">À l'euro le plus proche</option>
+        <option value="euro-up">À l'euro supérieur</option>
+      </select>
+    </section>
+
+    <section class="receipt" aria-live="polite">
+      <div class="receipt-inner" id="result"></div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="share" id="share-btn">Partager</button>
+      <button type="button" class="copy" id="copy-btn">Copier</button>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+
+    <section class="support">
+      <p>Cet outil est gratuit. Si vous l'utilisez avec plaisir, vous pouvez m'offrir un café.</p>
+      <!-- Remplacez VOTRE_IDENTIFIANT par votre identifiant PayPal.me, par exemple : https://www.paypal.me/Dupont -->
+      <a class="donate" href="https://www.paypal.me/VOTRE_IDENTIFIANT" rel="noopener noreferrer" target="_blank">Soutenir ce site</a>
+    </section>
+
+    <footer>
+      <h2>Mentions légales</h2>
+      <p>Éditeur : [Nom]<br>Contact : [E-mail]</p>
+      <p>Hébergement : GitHub Pages, GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.</p>
+    </footer>
+  </div>
+
+  <script>
+    // <calc-logic>
+    function parseAmount(str) {
+      if (str == null) return NaN;
+      var cleaned = String(str).trim().replace(/\s/g, '').replace(',', '.');
+      if (cleaned === '') return NaN;
+      return Number(cleaned);
+    }
+
+    function eurosToCents(value) {
+      return Math.round((value * 100).toFixed(8));
+    }
+
+    function centsToEuros(cents) {
+      return cents / 100;
+    }
+
+    function formatEUR(value) {
+      return new Intl.NumberFormat('fr-FR', {
+        style: 'currency',
+        currency: 'EUR'
+      }).format(value);
+    }
+
+    function formatPercent(value) {
+      return new Intl.NumberFormat('fr-FR', {
+        maximumFractionDigits: 2
+      }).format(value) + ' %';
+    }
+
+    function calculateSplit(input) {
+      var total = typeof input.total === 'number' ? input.total : parseAmount(input.total);
+      var tipPercent = typeof input.tipPercent === 'number' ? input.tipPercent : parseAmount(input.tipPercent);
+      var mode = input.mode === 'uneven' ? 'uneven' : 'even';
+      var rounding = input.rounding || 'cents';
+
+      if (!Number.isFinite(total) || total <= 0) {
+        return { ok: false, error: 'Indiquez un montant total supérieur à 0.' };
+      }
+      if (!Number.isFinite(tipPercent) || tipPercent < 0 || tipPercent > 100) {
+        return { ok: false, error: 'Le pourboire doit être compris entre 0 et 100 %.' };
+      }
+
+      var totalCents = eurosToCents(total);
+      var tipCents = Math.round(totalCents * tipPercent / 100);
+      var grandCents = totalCents + tipCents;
+      var weights;
+      var shareSum = 0;
+      var i;
+
+      if (mode === 'even') {
+        var n = Math.floor(Number(input.peopleCount));
+        if (!Number.isFinite(n) || n < 1 || n > 99) {
+          return { ok: false, error: 'Indiquez un nombre de personnes entre 1 et 99.' };
+        }
+        weights = [];
+        for (i = 0; i < n; i++) {
+          weights.push({
+            name: (input.names && input.names[i] && String(input.names[i]).trim()) || ('Personne ' + (i + 1)),
+            weight: 1
+          });
+        }
+      } else {
+        var shares = Array.isArray(input.shares) ? input.shares : [];
+        if (shares.length < 1) {
+          return { ok: false, error: 'Ajoutez au moins une personne.' };
+        }
+        weights = [];
+        for (i = 0; i < shares.length; i++) {
+          var amount = typeof shares[i].amount === 'number' ? shares[i].amount : parseAmount(shares[i].amount);
+          var weight = Number.isFinite(amount) && amount > 0 ? amount : 0;
+          shareSum += weight;
+          weights.push({
+            name: (shares[i].name && String(shares[i].name).trim()) || ('Personne ' + (i + 1)),
+            weight: weight
+          });
+        }
+        if (shareSum <= 0) {
+          return { ok: false, error: 'Indiquez la part consommée par chaque personne.' };
+        }
+      }
+
+      var weightSum = 0;
+      for (i = 0; i < weights.length; i++) weightSum += weights[i].weight;
+
+      var parts = [];
+      for (i = 0; i < weights.length; i++) {
+        var exact = (grandCents * weights[i].weight) / weightSum;
+        var floored = Math.floor(exact);
+        parts.push({
+          index: i,
+          name: weights[i].name,
+          amount: floored,
+          remainder: exact - floored
+        });
+      }
+
+      var assigned = 0;
+      for (i = 0; i < parts.length; i++) assigned += parts[i].amount;
+      var leftover = grandCents - assigned;
+      var order = parts.slice().sort(function (a, b) {
+        if (b.remainder !== a.remainder) return b.remainder - a.remainder;
+        return a.index - b.index;
+      });
+      for (i = 0; i < leftover; i++) {
+        parts[order[i].index].amount += 1;
+      }
+
+      if (rounding === 'euro' || rounding === 'euro-up') {
+        for (i = 0; i < parts.length; i++) {
+          var euros = parts[i].amount / 100;
+          var rounded = rounding === 'euro-up' ? Math.ceil(euros) : Math.round(euros);
+          parts[i].amount = rounded * 100;
+        }
+      }
+
+      var paidCents = 0;
+      var people = [];
+      for (i = 0; i < parts.length; i++) {
+        paidCents += parts[i].amount;
+        people.push({
+          name: parts[i].name,
+          cents: parts[i].amount,
+          euros: centsToEuros(parts[i].amount)
+        });
+      }
+
+      var warning = null;
+      if (mode === 'uneven') {
+        var shareCents = eurosToCents(shareSum);
+        if (shareCents !== totalCents) {
+          warning = 'Les parts additionnées font ' + formatEUR(shareSum) +
+            ', alors que l’addition est de ' + formatEUR(total) +
+            '. Le total avec pourboire est réparti au prorata des parts.';
+        }
+      }
+
+      return {
+        ok: true,
+        error: null,
+        warning: warning,
+        tipPercent: tipPercent,
+        totalCents: totalCents,
+        tipCents: tipCents,
+        grandCents: grandCents,
+        paidCents: paidCents,
+        totalEuros: centsToEuros(totalCents),
+        tipEuros: centsToEuros(tipCents),
+        grandEuros: centsToEuros(grandCents),
+        paidEuros: centsToEuros(paidCents),
+        rounding: rounding,
+        people: people
+      };
+    }
+
+    function buildShareText(result) {
+      if (!result || !result.ok) return '';
+      var lines = [
+        'Partage d’addition',
+        'Addition : ' + formatEUR(result.totalEuros),
+        'Pourboire : ' + formatEUR(result.tipEuros) + ' (' + formatPercent(result.tipPercent) + ')',
+        'Total : ' + formatEUR(result.grandEuros)
+      ];
+      if (result.rounding !== 'cents' && result.paidCents !== result.grandCents) {
+        lines.push('Somme des parts : ' + formatEUR(result.paidEuros) + ' (après arrondi)');
+      }
+      lines.push('');
+      for (var i = 0; i < result.people.length; i++) {
+        lines.push('• ' + result.people[i].name + ' : ' + formatEUR(result.people[i].euros));
+      }
+      return lines.join('\n');
+    }
+    // </calc-logic>
+
+    var STORAGE_KEY = 'partage-addition-state';
+    var tipPreset = '10';
+    var mode = 'even';
+    var peopleCount = 2;
+    var lastResult = null;
+    var toastTimer = null;
+
+    var els = {
+      total: document.getElementById('total'),
+      chips: document.querySelectorAll('.chip'),
+      customWrap: document.getElementById('custom-tip-wrap'),
+      tipCustom: document.getElementById('tip-custom'),
+      tipHint: document.getElementById('tip-hint'),
+      modeEven: document.getElementById('mode-even'),
+      modeUneven: document.getElementById('mode-uneven'),
+      evenWrap: document.getElementById('even-wrap'),
+      unevenWrap: document.getElementById('uneven-wrap'),
+      peopleCount: document.getElementById('people-count'),
+      peopleMinus: document.getElementById('people-minus'),
+      peoplePlus: document.getElementById('people-plus'),
+      peopleList: document.getElementById('people-list'),
+      addPerson: document.getElementById('add-person'),
+      shareWarn: document.getElementById('share-warn'),
+      rounding: document.getElementById('rounding'),
+      result: document.getElementById('result'),
+      shareBtn: document.getElementById('share-btn'),
+      copyBtn: document.getElementById('copy-btn'),
+      toast: document.getElementById('toast')
+    };
+
+    function defaultShares(count) {
+      var list = [];
+      var n = Math.max(2, count || 2);
+      for (var i = 0; i < n; i++) {
+        list.push({ name: '', amount: '' });
+      }
+      return list;
+    }
+
+    function currentShares() {
+      var rows = els.peopleList.querySelectorAll('.person');
+      var shares = [];
+      for (var i = 0; i < rows.length; i++) {
+        shares.push({
+          name: rows[i].querySelector('.person-name').value,
+          amount: rows[i].querySelector('.person-amount').value
+        });
+      }
+      return shares;
+    }
+
+    function addPersonRow(name, amount) {
+      var row = document.createElement('div');
+      row.className = 'person';
+      var nameInput = document.createElement('input');
+      nameInput.className = 'person-name';
+      nameInput.type = 'text';
+      nameInput.autocomplete = 'name';
+      nameInput.placeholder = 'Prénom';
+      nameInput.value = name || '';
+      nameInput.setAttribute('aria-label', 'Nom');
+      var amountInput = document.createElement('input');
+      amountInput.className = 'person-amount';
+      amountInput.type = 'text';
+      amountInput.inputMode = 'decimal';
+      amountInput.autocomplete = 'off';
+      amountInput.placeholder = '0,00 €';
+      amountInput.value = amount || '';
+      amountInput.setAttribute('aria-label', 'Part consommée');
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'icon-btn';
+      removeBtn.setAttribute('aria-label', 'Retirer cette personne');
+      removeBtn.textContent = '×';
+      removeBtn.addEventListener('click', function () {
+        if (els.peopleList.children.length <= 1) return;
+        row.remove();
+        recalc();
+      });
+      nameInput.addEventListener('input', recalc);
+      amountInput.addEventListener('input', recalc);
+      row.appendChild(nameInput);
+      row.appendChild(amountInput);
+      row.appendChild(removeBtn);
+      els.peopleList.appendChild(row);
+    }
+
+    function setTipPreset(value) {
+      tipPreset = value;
+      for (var i = 0; i < els.chips.length; i++) {
+        els.chips[i].setAttribute('aria-pressed', els.chips[i].getAttribute('data-tip') === value ? 'true' : 'false');
+      }
+      els.customWrap.classList.toggle('visible', value === 'custom');
+    }
+
+    function setMode(next) {
+      mode = next;
+      els.modeEven.setAttribute('aria-pressed', next === 'even' ? 'true' : 'false');
+      els.modeUneven.setAttribute('aria-pressed', next === 'uneven' ? 'true' : 'false');
+      els.evenWrap.style.display = next === 'even' ? '' : 'none';
+      els.unevenWrap.classList.toggle('visible', next === 'uneven');
+      if (next === 'uneven' && els.peopleList.children.length === 0) {
+        var shares = defaultShares(peopleCount);
+        for (var i = 0; i < shares.length; i++) addPersonRow(shares[i].name, shares[i].amount);
+      }
+    }
+
+    function currentTipPercent() {
+      if (tipPreset === 'custom') return parseAmount(els.tipCustom.value);
+      return Number(tipPreset);
+    }
+
+    function getState() {
+      return {
+        total: els.total.value,
+        tipPreset: tipPreset,
+        tipCustom: els.tipCustom.value,
+        mode: mode,
+        peopleCount: peopleCount,
+        shares: currentShares(),
+        rounding: els.rounding.value
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getState()));
+      } catch (err) {}
+    }
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var state = JSON.parse(raw);
+        if (state.total != null) els.total.value = state.total;
+        if (state.tipCustom != null) els.tipCustom.value = state.tipCustom;
+        if (state.tipPreset) setTipPreset(String(state.tipPreset));
+        if (state.peopleCount) {
+          peopleCount = Math.min(99, Math.max(1, Math.floor(Number(state.peopleCount)) || 2));
+          els.peopleCount.textContent = String(peopleCount);
+        }
+        if (state.rounding) els.rounding.value = state.rounding;
+        if (Array.isArray(state.shares) && state.shares.length) {
+          els.peopleList.innerHTML = '';
+          for (var i = 0; i < state.shares.length; i++) {
+            addPersonRow(state.shares[i].name, state.shares[i].amount);
+          }
+        }
+        if (state.mode) setMode(state.mode);
+      } catch (err) {}
+    }
+
+    function renderResult(result) {
+      lastResult = result;
+      if (!result.ok) {
+        els.result.innerHTML = '<p class="error">' + result.error + '</p>';
+        els.shareWarn.classList.remove('visible');
+        els.tipHint.textContent = '';
+        return;
+      }
+      els.tipHint.textContent = 'Soit ' + formatEUR(result.tipEuros) + ' de pourboire.';
+      if (result.warning) {
+        els.shareWarn.textContent = result.warning;
+        els.shareWarn.classList.add('visible');
+      } else {
+        els.shareWarn.classList.remove('visible');
+        els.shareWarn.textContent = '';
+      }
+
+      var html = '<h2>L’addition</h2>';
+      html += '<div class="row"><span class="muted">Montant</span><span>' + formatEUR(result.totalEuros) + '</span></div>';
+      html += '<div class="row"><span class="muted">Pourboire (' + formatPercent(result.tipPercent) + ')</span><span>' + formatEUR(result.tipEuros) + '</span></div>';
+      html += '<hr class="dash">';
+      html += '<div class="row total"><span>Total</span><span>' + formatEUR(result.grandEuros) + '</span></div>';
+      if (result.rounding !== 'cents' && result.paidCents !== result.grandCents) {
+        html += '<div class="row"><span class="muted">Somme après arrondi</span><span>' + formatEUR(result.paidEuros) + '</span></div>';
+      }
+      html += '<hr class="dash">';
+      for (var i = 0; i < result.people.length; i++) {
+        html += '<div class="person-line"><span>' + escapeHtml(result.people[i].name) + '</span><strong>' + formatEUR(result.people[i].euros) + '</strong></div>';
+      }
+      els.result.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function recalc() {
+      var result = calculateSplit({
+        total: els.total.value,
+        tipPercent: currentTipPercent(),
+        mode: mode,
+        peopleCount: peopleCount,
+        shares: currentShares(),
+        rounding: els.rounding.value
+      });
+      renderResult(result);
+      saveState();
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { els.toast.textContent = ''; }, 2500);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          var ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          if (ok) resolve();
+          else reject(new Error('copy failed'));
+        } catch (err) {
+          document.body.removeChild(area);
+          reject(err);
+        }
+      });
+    }
+
+    function shareOrCopy() {
+      var text = buildShareText(lastResult);
+      if (!text) return;
+      if (navigator.share) {
+        navigator.share({ title: 'Partage d’addition', text: text }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          copyText(text).then(function () { showToast('Résultat copié.'); }).catch(function () {
+            showToast('Impossible de partager ou de copier.');
+          });
+        });
+        return;
+      }
+      copyText(text).then(function () { showToast('Résultat copié.'); }).catch(function () {
+        showToast('Impossible de copier le résultat.');
+      });
+    }
+
+    for (var c = 0; c < els.chips.length; c++) {
+      els.chips[c].addEventListener('click', function () {
+        setTipPreset(this.getAttribute('data-tip'));
+        recalc();
+      });
+    }
+
+    els.modeEven.addEventListener('click', function () { setMode('even'); recalc(); });
+    els.modeUneven.addEventListener('click', function () { setMode('uneven'); recalc(); });
+    els.peopleMinus.addEventListener('click', function () {
+      if (peopleCount <= 1) return;
+      peopleCount -= 1;
+      els.peopleCount.textContent = String(peopleCount);
+      recalc();
+    });
+    els.peoplePlus.addEventListener('click', function () {
+      if (peopleCount >= 99) return;
+      peopleCount += 1;
+      els.peopleCount.textContent = String(peopleCount);
+      recalc();
+    });
+    els.addPerson.addEventListener('click', function () {
+      addPersonRow('', '');
+      recalc();
+    });
+    els.total.addEventListener('input', recalc);
+    els.tipCustom.addEventListener('input', recalc);
+    els.rounding.addEventListener('change', recalc);
+    els.shareBtn.addEventListener('click', shareOrCopy);
+    els.copyBtn.addEventListener('click', function () {
+      var text = buildShareText(lastResult);
+      if (!text) return;
+      copyText(text).then(function () { showToast('Résultat copié.'); }).catch(function () {
+        showToast('Impossible de copier le résultat.');
+      });
+    });
+
+    loadState();
+    if (els.peopleList.children.length === 0) {
+      var initial = defaultShares(2);
+      for (var s = 0; s < initial.length; s++) addPersonRow(initial[s].name, initial[s].amount);
+    }
+    recalc();
+  </script>
+</body>
+</html>
